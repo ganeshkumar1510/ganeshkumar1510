@@ -1,0 +1,54 @@
+# Redraws the Pixel Studio images from your GitHub data and commits them.
+# Runs every 6 hours, whenever the drawing code changes, and on demand
+# (Actions tab > Pixel Studio > Run workflow).
+name: Pixel Studio
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"   # 4 times a day (times are UTC)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/pixel-studio.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pixel-studio
+  cancel-in-progress: true
+
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow (for the pixel avatar)
+        run: pip install pillow
+
+      - name: Draw the images
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+          PROFILE_TZ: Asia/Kolkata
+          PROFILE_CITY: ""          # optional: e.g. "Hyderabad" to show real weather in the window
+        run: python scripts/generate.py
+
+      - name: Commit the new images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets README.md
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "chore: redraw pixel studio"
+            git push
+          fi
