@@ -21,7 +21,6 @@
 <!-- PROJECTS:START -->
 <p align="center">
   <a href="https://github.com/ganeshkumar1510/tesseract-vertex"><img src="./assets/project-1.svg" width="49%" alt="tesseract-vertex" /></a>
-  <a href="https://github.com/ganeshkumar1510/one-money"><img src="./assets/project-2.svg" width="49%" alt="one-money" /></a>
 </p>
 <!-- PROJECTS:END -->
 
