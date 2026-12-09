@@ -20,7 +20,7 @@
 </p>
 <!-- PROJECTS:START -->
 <p align="center">
-  <a href="https://github.com/ganeshkumar1510/tesseract-vertex"><img src="./assets/project-1.svg" width="49%" alt="tesseract-vertex" /></a>
+  <a href="https://github.com/ganeshkumar1510/Antimatterstudio"><img src="./assets/project-1.svg" width="49%" alt="Antimatterstudio" /></a>
 </p>
 <!-- PROJECTS:END -->
 
